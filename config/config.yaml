@@ -1,0 +1,28 @@
+# Gaia SSSB Prototype – configuration
+# Time range for N-body propagation (years from reference epoch)
+propagation_span_years: 10
+
+# REBOUND integrator: IAS15 (accurate), WHFast (fast), MERCURIUS (close encounters)
+default_integrator: IAS15
+
+# Use JAX GPU N² kernel for close-encounter subset (true/false)
+use_jax_nbody: true
+
+# Close encounter threshold (AU); pairs closer than this are flagged
+encounter_threshold_au: 0.1
+
+# Paths (relative to project root)
+data_sample_dir: data/sample_data
+output_dir: output
+
+# Sample asteroids for sidebar: (number) Name, identifier for gaia_access
+sample_asteroids:
+  - id: "1"
+    name: "(1) Ceres"
+  - id: "4"
+    name: "(4) Vesta"
+  - id: "neo_example"
+    name: "NEO Example (synthetic)"
+
+# Reference epoch for orbit elements (MJD)
+reference_epoch_mjd: 60000.0
