@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>GAIA – Tous les plots</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0e1117;
+      color: #fafafa;
+      margin: 0;
+      padding: 1rem 2rem 2rem;
+    }
+    h1 { margin-top: 0; }
+    h2 {
+      color: #7dd3fc;
+      margin-top: 2rem;
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid #334155;
+    }
+    h3 { color: #bae6fd; margin-top: 1.5rem; }
+    a { color: #38bdf8; }
+    a:hover { text-decoration: underline; }
+    .plot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .plot-box {
+      background: #1e293b;
+      border-radius: 8px;
+      padding: 0.5rem;
+      overflow: hidden;
+    }
+    .plot-box h4 {
+      margin: 0 0 0.5rem;
+      font-size: 0.95rem;
+      color: #94a3b8;
+    }
+    .plot-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .plot-box iframe {
+      width: 100%;
+      height: 380px;
+      border: none;
+    }
+    .gaia-sample-intro {
+      max-width: 640px;
+      margin-bottom: 1rem;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <h1>GAIA – Tous les plots</h1>
+
+  <!-- 1. My Gaia sample (stellar) – en premier, plots de ouf -->
+  <h2>1. My Gaia sample (étoiles Gaia DR3)</h2>
+  <p class="gaia-sample-intro">
+    Échantillon ~5000 étoiles Gaia DR3 (requête anonyme). HR en densité, carte du ciel, parallaxes,
+    mouvements propres, magnitude absolue, distributions, plan (X,Y) héliocentrique.
+    Données : <a href="../../my_gaia_sample.csv">my_gaia_sample.csv</a>.
+  </p>
+  <div class="plot-grid">
+    <div class="plot-box">
+      <h4>Diagramme HR (densité)</h4>
+      <img src="hr_diagram_gaia_sample.png" alt="HR diagram">
+    </div>
+    <div class="plot-box">
+      <h4>Carte du ciel (RA, Dec) – couleur = G mag</h4>
+      <img src="gaia_sky_map.png" alt="Sky map">
+    </div>
+    <div class="plot-box">
+      <h4>Distribution des parallaxes</h4>
+      <img src="gaia_parallax_dist.png" alt="Parallax">
+    </div>
+    <div class="plot-box">
+      <h4>Mouvements propres (μ_α*, μ_δ)</h4>
+      <img src="gaia_proper_motion.png" alt="Proper motion">
+    </div>
+    <div class="plot-box">
+      <h4>HR magnitude absolue M_G</h4>
+      <img src="gaia_hr_absolute.png" alt="HR absolute">
+    </div>
+    <div class="plot-box">
+      <h4>Distributions G, BP, RP</h4>
+      <img src="gaia_mag_distributions.png" alt="Mag distributions">
+    </div>
+    <div class="plot-box">
+      <h4>Plan (X,Y) héliocentrique (pc)</h4>
+      <img src="gaia_spatial_xy.png" alt="Spatial XY">
+    </div>
+  </div>
+
+  <!-- 2. Orbit MLP -->
+  <h2>2. Mini deep learning – orbit from arc</h2>
+  <p class="gaia-sample-intro">
+    MLP : prédit (a, e) à partir d’un court arc (ra, dec). Prédit vs vrai (validation).
+  </p>
+  <div class="plot-grid">
+    <div class="plot-box">
+      <h4>Prédit vs vrai (a, e)</h4>
+      <img src="orbit_mlp_predicted_vs_true.png" alt="Orbit MLP">
+    </div>
+  </div>
+
+  <!-- 3. Asteroids -->
+  <h2>3. Astéroïdes (Ceres, Vesta, NEO)</h2>
+  <p class="gaia-sample-intro">
+    Positions ciel, résidus O−C, covariance, orbite 2D et 3D pour les échantillons (1) Ceres, (4) Vesta, NEO.
+  </p>
+
+  <h3>(1) Ceres</h3>
+  <div class="plot-grid">
+    <div class="plot-box"><h4>Sky positions</h4><iframe src="sky_1.html"></iframe></div>
+    <div class="plot-box"><h4>Résidus O−C</h4><iframe src="residuals_1.html"></iframe></div>
+    <div class="plot-box"><h4>Covariance</h4><iframe src="covariance_1.html"></iframe></div>
+    <div class="plot-box"><h4>Orbite (plan)</h4><iframe src="orbit_plane_1.html"></iframe></div>
+    <div class="plot-box"><h4>Orbite 3D</h4><iframe src="orbit_3d_1.html"></iframe></div>
+  </div>
+
+  <h3>(4) Vesta</h3>
+  <div class="plot-grid">
+    <div class="plot-box"><h4>Sky positions</h4><iframe src="sky_4.html"></iframe></div>
+    <div class="plot-box"><h4>Résidus O−C</h4><iframe src="residuals_4.html"></iframe></div>
+    <div class="plot-box"><h4>Covariance</h4><iframe src="covariance_4.html"></iframe></div>
+    <div class="plot-box"><h4>Orbite (plan)</h4><iframe src="orbit_plane_4.html"></iframe></div>
+    <div class="plot-box"><h4>Orbite 3D</h4><iframe src="orbit_3d_4.html"></iframe></div>
+  </div>
+
+  <h3>NEO example</h3>
+  <div class="plot-grid">
+    <div class="plot-box"><h4>Sky positions</h4><iframe src="sky_neo_example.html"></iframe></div>
+    <div class="plot-box"><h4>Résidus O−C</h4><iframe src="residuals_neo_example.html"></iframe></div>
+    <div class="plot-box"><h4>Covariance</h4><iframe src="covariance_neo_example.html"></iframe></div>
+    <div class="plot-box"><h4>Orbite (plan)</h4><iframe src="orbit_plane_neo_example.html"></iframe></div>
+    <div class="plot-box"><h4>Orbite 3D</h4><iframe src="orbit_3d_neo_example.html"></iframe></div>
+  </div>
+</body>
+</html>

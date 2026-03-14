@@ -1,6 +1,7 @@
 # Gaia SSSB Prototype – Python 3.12
 # Install: pip install -r requirements.txt
 # Optional GPU: pip install "jax[cuda12]" (or jax[cuda11]) for JAX GPU acceleration
+# Optional: torch for experiments/orbit_from_arc_mlp.py (pip install torch)
 
 numpy>=1.26,<3
 pandas>=2.0

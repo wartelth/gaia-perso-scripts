@@ -6,7 +6,7 @@ and element conversion. Outputs elements, covariance, residuals, reference epoch
 """
 
 import time
-from typing import Any, Dict, Optional, Tuple
+from typing import Any, Dict, Optional, Tuple, Union
 
 import numpy as np
 import pandas as pd
@@ -82,6 +82,77 @@ def _state_to_ra_dec(pos_helio_au: np.ndarray, time_mjd: float) -> Tuple[float, 
     dec = np.arcsin(z / r)
     ra = np.arctan2(y, x)
     return np.degrees(ra), np.degrees(dec)
+
+
+def get_orbit_path(
+    elements: Union[Dict[str, float], np.ndarray],
+    epoch_mjd: float,
+    n_pts: int = 200,
+    span_years: float = 5.0,
+) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """
+    Sample heliocentric ecliptic (x, y, z) in AU along the orbit.
+
+    Args:
+        elements: Either dict with a, e, i, Omega, omega, M or 6-vector (rad for angles).
+        epoch_mjd: Reference epoch (MJD).
+        n_pts: Number of points along the orbit.
+        span_years: Time span (years) forward from epoch to sample.
+
+    Returns:
+        (times_mjd, x_au, y_au, z_au).
+    """
+    if isinstance(elements, dict):
+        el = np.array([
+            elements["a"], elements["e"], elements["i"],
+            elements["Omega"], elements["omega"], elements["M"],
+        ])
+    else:
+        el = np.asarray(elements, dtype=float)
+    gm = 2.959122082855909e-04
+    n = np.sqrt(gm / (el[0] ** 3))  # rad/day
+    span_days = span_years * 365.25
+    times_mjd = epoch_mjd + np.linspace(0, span_days, n_pts)
+    x_au, y_au, z_au = [], [], []
+    for t in times_mjd:
+        M_obs = el[5] + n * (t - epoch_mjd)
+        M_obs = M_obs % (2 * np.pi)
+        el_t = np.array([el[0], el[1], el[2], el[3], el[4], M_obs])
+        pos, _ = _elements_to_state(el_t)
+        x_au.append(pos[0])
+        y_au.append(pos[1])
+        z_au.append(pos[2])
+    return times_mjd, np.array(x_au), np.array(y_au), np.array(z_au)
+
+
+def predict_ra_dec_batch(
+    elements: Union[Dict[str, float], np.ndarray],
+    epoch_mjd: float,
+    obs_mjd_array: np.ndarray,
+) -> Tuple[np.ndarray, np.ndarray]:
+    """
+    Predict (ra, dec) in degrees at each obs_mjd given elements at epoch_mjd.
+
+    Args:
+        elements: Dict with a, e, i, Omega, omega, M or 6-vector (rad).
+        epoch_mjd: Reference epoch (MJD).
+        obs_mjd_array: 1D array of observation MJDs.
+
+    Returns:
+        (ra_deg, dec_deg) each shape (n_obs,).
+    """
+    if isinstance(elements, dict):
+        el = np.array([
+            elements["a"], elements["e"], elements["i"],
+            elements["Omega"], elements["omega"], elements["M"],
+        ])
+    else:
+        el = np.asarray(elements, dtype=float)
+    ra = np.zeros(len(obs_mjd_array))
+    dec = np.zeros(len(obs_mjd_array))
+    for k, obs_mjd in enumerate(obs_mjd_array):
+        ra[k], dec[k] = _predict_ra_dec(el, epoch_mjd, obs_mjd)
+    return ra, dec
 
 
 def _predict_ra_dec(elements: np.ndarray, epoch_mjd: float, obs_mjd: float) -> Tuple[float, float]:

@@ -168,3 +168,45 @@ def plot_covariance_heatmap(
     fig = go.Figure(data=go.Heatmap(z=cov, x=element_names, y=element_names, colorscale="Viridis"))
     fig.update_layout(template=PLOTLY_TEMPLATE, title=title, xaxis_title="", yaxis_title="")
     return fig
+
+
+@_timed
+def plot_orbit_3d(
+    x_au: np.ndarray,
+    y_au: np.ndarray,
+    z_au: np.ndarray,
+    title: str = "Orbit (heliocentric ecliptic, 3D)",
+) -> go.Figure:
+    """
+    3D orbit in heliocentric ecliptic (AU). Sun at origin.
+
+    Args:
+        x_au, y_au, z_au: Heliocentric positions in AU.
+        title: Figure title.
+
+    Returns:
+        Plotly Figure (3D scatter + line).
+    """
+    fig = go.Figure()
+    fig.add_trace(go.Scatter3d(
+        x=x_au, y=y_au, z=z_au, mode="lines+markers",
+        line=dict(color="royalblue", width=4),
+        marker=dict(size=2),
+        name="Orbit",
+    ))
+    fig.add_trace(go.Scatter3d(
+        x=[0], y=[0], z=[0], mode="markers",
+        marker=dict(symbol="diamond", size=14, color="gold"),
+        name="Sun",
+    ))
+    fig.update_layout(
+        template=PLOTLY_TEMPLATE,
+        title=title,
+        scene=dict(
+            xaxis_title="x (AU)",
+            yaxis_title="y (AU)",
+            zaxis_title="z (AU)",
+            aspectmode="data",
+        ),
+    )
+    return fig
