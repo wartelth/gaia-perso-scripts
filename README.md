@@ -1,12 +1,12 @@
 # Gaia SSSB Prototype – Experiments
 
-A research prototype that mirrors the themes of a **Gaia-based PhD on Small Solar System Bodies (SSSBs)**: ultra-precise orbits from Gaia + ground-based data, N-body dynamics, mass estimation, shape/photocentre modelling, and the path toward fundamental physics tests. This repo runs **concrete experiments** on sample data to illustrate each pillar.
+Research prototype for **Small Solar System Bodies (SSSBs)** with Gaia + ground-based data: ultra-precise orbits, N-body dynamics, mass estimation, shape/photocentre modelling, and placeholders for fundamental physics tests.
 
 ---
 
-## 1. Objectives (PhD alignment)
+## 1. Objectives
 
-The Gaia mission is transforming the study of **Small Solar System Bodies** through astrometric, photometric, and spectrophotometric precision. This prototype focuses on:
+This prototype focuses on:
 
 - **Homogeneous Gaia + ground data** over a range of heliocentric distances.
 - **Accurate orbits** from a few years of data and **heteroscedastic** combination of space vs. ground astrometry.
@@ -24,10 +24,10 @@ The Gaia mission is transforming the study of **Small Solar System Bodies** thro
 
 ---
 
-## 3. What we do with our sample data (experiments)
+## 3. What we do with our sample data
 
-| PhD theme | Our experiment |
-|-----------|----------------|
+| Theme | Experiment |
+|-------|------------|
 | **Orbit determination** | Heteroscedastic fit of osculating elements (a, e, i, Ω, ω, M) from combined Gaia + ground tables; O–C residuals and covariance. |
 | **N-body & close encounters** | REBOUND propagation of Sun + asteroids; close-encounter detection; optional JAX N² kernel; placeholder mass from encounters. |
 | **Weighting** | `utils/weighting.py`: weights from `ra_error` / `dec_error` for consistent space–ground combination. |
@@ -36,8 +36,32 @@ The Gaia mission is transforming the study of **Small Solar System Bodies** thro
 | **Gaia stellar context** | `gaia_instant_sample.py` / `gaia_nearby_stars.py`: anonymous Gaia DR3 queries → HR diagram and **my_gaia_sample.csv** (no registration). |
 | **My Gaia sample (plots)** | `experiments/gaia_stellar_plots.py`: 7 figures from **my_gaia_sample.csv** — HR (densité), carte ciel (RA/Dec), parallaxes, mouvements propres, HR magnitude absolue, distributions G/BP/RP, plan (X,Y) héliocentrique (pc). |
 | **Cool plots** | `experiments/generate_plots.py`: orbites (2D/3D), O–C, covariance pour Ceres/Vesta/NEO + tous les plots Gaia stellar ci-dessus. Sortie dans `output/experiment_plots/`. |
-| **Voir tous les plots** | Ouvrir **`output/experiment_plots/index.html`** dans un navigateur (ou `python -m http.server 8000` puis http://localhost:8000/output/experiment_plots/). Section 1 = My Gaia sample, section 2 = Orbit MLP, section 3 = astéroïdes. |
-| **Mini deep learning** | `experiments/orbit_from_arc_mlp.py`: synthetic short arcs from fitted orbits → small MLP predicts (a, e) from arc; illustrates “AI-based” orbit inference. |
+| **Mini deep learning** | `experiments/orbit_from_arc_mlp.py`: synthetic short arcs from fitted orbits → small MLP predicts (a, e) from arc. |
+
+---
+
+### Plots (embedded)
+
+**My Gaia sample (Gaia DR3 stellar)**
+
+| [HR (densité)](output/experiment_plots/hr_diagram_gaia_sample.png) | [Carte ciel](output/experiment_plots/gaia_sky_map.png) | [Parallaxes](output/experiment_plots/gaia_parallax_dist.png) |
+|:--:|:--:|:--:|
+| ![HR diagram](output/experiment_plots/hr_diagram_gaia_sample.png) | ![Sky map](output/experiment_plots/gaia_sky_map.png) | ![Parallax dist](output/experiment_plots/gaia_parallax_dist.png) |
+
+| [Mouvements propres](output/experiment_plots/gaia_proper_motion.png) | [HR magnitude absolue](output/experiment_plots/gaia_hr_absolute.png) | [Distributions G/BP/RP](output/experiment_plots/gaia_mag_distributions.png) | [Plan (X,Y) pc](output/experiment_plots/gaia_spatial_xy.png) |
+|:--:|:--:|:--:|:--:|
+| ![Proper motion](output/experiment_plots/gaia_proper_motion.png) | ![HR absolute](output/experiment_plots/gaia_hr_absolute.png) | ![Mag distributions](output/experiment_plots/gaia_mag_distributions.png) | ![Spatial XY](output/experiment_plots/gaia_spatial_xy.png) |
+
+**Orbit MLP (predicted vs true)**
+
+| [Predicted vs true (a, e)](output/experiment_plots/orbit_mlp_predicted_vs_true.png) |
+|:--:|
+| ![Orbit MLP](output/experiment_plots/orbit_mlp_predicted_vs_true.png) |
+
+**Interactive HTML (orbits, O–C, covariance)**  
+Open in browser: **[output/experiment_plots/index.html](output/experiment_plots/index.html)** — or run `python -m http.server 8000` then http://localhost:8000/output/experiment_plots/
+
+- [Sky / residuals / covariance / orbit 2D & 3D – Ceres](output/experiment_plots/sky_1.html) · [Vesta](output/experiment_plots/sky_4.html) · [NEO](output/experiment_plots/sky_neo_example.html)
 
 ---
 
